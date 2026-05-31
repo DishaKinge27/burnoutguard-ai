@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   LineChart,
   Line,
@@ -9,7 +9,6 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
-
 export default function Home() {
   const [darkMode, setDarkMode] = useState(false);
 
@@ -34,7 +33,22 @@ export default function Home() {
       risk: string;
     }[]
   >([]);
+useEffect(() => {
+  const saved = localStorage.getItem(
+    "burnout-history"
+  );
 
+  if (saved) {
+    setHistory(JSON.parse(saved));
+  }
+}, []);
+
+useEffect(() => {
+  localStorage.setItem(
+    "burnout-history",
+    JSON.stringify(history)
+  );
+}, [history]);
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement>
   ) => {
@@ -163,18 +177,18 @@ export default function Home() {
             </h2>
 
             <p
-              className={`text-3xl font-bold mt-4 ${
-                risk === "Low"
-                  ? "text-green-600"
-                  : risk === "Moderate"
-                  ? "text-yellow-600"
-                  : risk === "High"
-                  ? "text-red-600"
-                  : ""
-              }`}
-            >
-              {risk || "--"}
-            </p>
+  className={`text-3xl font-bold mt-4 ${
+    risk === "Low"
+      ? "text-green-600"
+      : risk === "Moderate"
+      ? "text-yellow-600"
+      : risk === "High"
+      ? "text-red-600"
+      : ""
+  }`}
+>
+  {risk || "--"}
+</p>
           </div>
 
           <div className="bg-white text-black p-6 rounded-2xl shadow">
